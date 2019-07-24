@@ -1,0 +1,35 @@
+[
+	{
+		"mid": 8635,
+		"brand": "12039",
+		"mcc": 2938,
+		"actions": {
+			"blocked": {
+				"bins": [123456, 987673, 475787, 938475],
+				"countries": ["DE", "FI", "FL"]
+			},
+			"force3Ds": {
+				"enabled": true,
+				"bins": [987673],
+				"countries": ["DE"]
+			}
+		},
+		"categories": [9, 2, 6],
+		"gateways": [
+			{
+				"currency": "USD",
+				"leads": 87,
+				"enabled": true,
+				"domain": "mybrand.com"
+			},
+			{
+				"currency": "EUR",
+				"leads": 13,
+				"enabled": false,
+				"domain": "musixco.com"
+			}
+		],
+		"leads": 100,
+		"cap": 120
+	}
+]

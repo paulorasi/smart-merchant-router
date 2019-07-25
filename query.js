@@ -131,6 +131,10 @@ db.mids.insert([
 			"blocked": {
 				"bins": [123456, 987673, 471787, 938475],
 				"countries": ["US"]
+			},
+			"force3Ds": {
+				"bins": [123456],
+				"countries": []
 			}
 		},
 		"gateways": [
@@ -194,23 +198,7 @@ db.mids.aggregate([
 			brand: true,
 			mcc: true,
 			gateways: true,
-			cap: true,
-		}
-	},
-	{
-		$addFields: {
-			some: {
-				$cond: [
-					{
-						$or: [
-							{$in: [123456, "$actions"]},
-							{$in: ["FR"]}
-						]
-					},
-					true,
-					false
-				]
-			}
+			cap: true
 		}
 	},
 	{
@@ -219,7 +207,7 @@ db.mids.aggregate([
 				$nin: ["FR"] // [] is acceptable
 			},
 			"actions.blocked.bins": {
-				$nin: [1223456] // [] is acceptable
+				$nin: [987473] // [] is acceptable
 			},
 			$or: [
 				{
@@ -241,6 +229,38 @@ db.mids.aggregate([
 		}
 	},
 	{
+		$addFields: {
+			"gateways.has3Ds": {
+				$cond: [
+					{
+						$or: [
+							{
+								$in: [
+									987473,
+									"$actions.force3Ds.bins"
+								]
+							},
+							{
+								$in: [
+									"FR",
+									"$actions.force3Ds.countries"
+								]
+							},
+							{
+								$eq: [
+									false, // has_3ds=true input parameter value
+									true
+								]
+							}
+						]
+					},
+					true,
+					false
+				]
+			}
+		}
+	},
+	{
 		$unwind: "$gateways"
 	},
 	{
@@ -253,9 +273,6 @@ db.mids.aggregate([
 			"gateways.currency": "EUR",
 			"gateways.enabled": {
 				$eq: true
-			},
-			"gateways.has3Ds": {
-				$eq: false
 			},
 			$expr: {
 				$lt: [

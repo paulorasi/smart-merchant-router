@@ -5,3 +5,13 @@ services:
     container_name: "lm_mongo_mids"
     ports:
       - 27017:27017
+  app:
+    image: "node"
+    container_name: "lm_node_mids"
+    tty: true
+    volumes:
+      - ./:/usr/local/src/lm
+    ports:
+      - 3000:3000
+    links:
+      - mongo

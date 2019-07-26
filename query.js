@@ -12,11 +12,11 @@ db.mids.insert([
 		"categories": [9, 2, 6],
 		"actions": {
 			"blocked": {
-				"bins": [123456, 475787, 938475],
-				"countries": ["DE", "FI", "FL"]
+				"bins": [123456, 938475],
+				"countries": ["DE", "FI", "FL", "DK"]
 			},
 			"force3Ds": {
-				"bins": [987673],
+				"bins": [475787],
 				"countries": ["IT"]
 			}
 		},
@@ -43,18 +43,18 @@ db.mids.insert([
 				"domain": "musixco2.com"
 			},
 			{
-				"currency": "DKK",
-				"leads": 12,
-				"enabled": false,
-				"has3Ds": false,
-				"domain": "musixco3.com"
-			},
-			{
 				"currency": "CAD",
 				"leads": 12,
 				"enabled": false,
 				"has3Ds": false,
 				"domain": "musixco4.com"
+			},
+			{
+				"currency": "CAD",
+				"leads": 35,
+				"enabled": true,
+				"has3Ds": false,
+				"domain": "musixco5.com"
 			}
 		]
 	},
@@ -67,11 +67,11 @@ db.mids.insert([
 		"categories": [2, 6],
 		"actions": {
 			"blocked": {
-				"bins": [123456, 987673, 475787, 938475],
+				"bins": [764832],
 				"countries": ["CA", "JP"]
 			},
 			"force3Ds": {
-				"bins": [987673, 923874, 473912],
+				"bins": [923874, 473912],
 				"countries": ["IT", "FR", "DE", "DK"]
 			}
 		},
@@ -106,18 +106,11 @@ db.mids.insert([
 			},
 			{
 				"currency": "DKK",
-				"leads": 3,
+				"leads": 8,
 				"enabled": true,
 				"has3Ds": true,
-				"domain": "musixco31.com"
+				"domain": "musixco32.com"
 			},
-			{
-				"currency": "CAD",
-				"leads": 19,
-				"enabled": false,
-				"has3Ds": false,
-				"domain": "musixco409.com"
-			}
 		]
 	},
 	{
@@ -129,11 +122,11 @@ db.mids.insert([
 		"cap": 120,
 		"actions": {
 			"blocked": {
-				"bins": [123456, 987673, 471787, 938475],
+				"bins": [837492],
 				"countries": ["US"]
 			},
 			"force3Ds": {
-				"bins": [123456],
+				"bins": [987673],
 				"countries": []
 			}
 		},
@@ -142,7 +135,7 @@ db.mids.insert([
 				"currency": "DKK",
 				"leads": 10,
 				"enabled": true,
-				"has3Ds": true,
+				"has3Ds": false,
 				"domain": "mybrand.com"
 			},
 			{

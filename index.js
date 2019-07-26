@@ -1,13 +1,14 @@
-const app = require("express")()
-const MongoClient = require('mongodb').MongoClient
+const app = require("express")();
+const MongoClient = require('mongodb').MongoClient;
 
 MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 	app.get("/api/v1/mids/advisor", (req, res) => {
-		let brands = []
+		let brands = [];
 		if (req.query.brands) {
 			brands = req.query.brands.split(",").map(Number)
 		}
-		let categories = []
+
+		let categories = [];
 		if (req.query.categories) {
 			categories = req.query.categories.split(",").map(Number)
 		}
@@ -60,6 +61,6 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 					"data": data[0]
 				})
 			})
-	})
+	});
 	app.listen(3000)
 })

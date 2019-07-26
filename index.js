@@ -15,8 +15,7 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 
 		mongo.db("lm").collection("mids")
 			.aggregate(
-				{
-					$project: {mid: true, actions: true, categories: true, brand: true, mcc: true, gateways: true, cap: true}},
+				{$project: {mid: true, actions: true, categories: true, brand: true, mcc: true, gateways: true, cap: true}},
 				{
 					$match: {
 						"actions.blocked.countries": {$nin: [req.query.country]},
@@ -49,18 +48,33 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 				{$sort: {"gateways.leads": 1}},
 				{
 					$match: {
-						"gateways.currency": req.query.currency,
+						"gateways.currency": {$eq: req.query.currency},
 						"gateways.enabled": {$eq: true},
-						$expr: {$lt: ["$gateways.leads", "$cap"]}
+						$expr: {
+							$lt: ["$gateways.leads", "$cap"],
+							// $eq: ["$gateways.has3Ds", {
+							// 	$cond: {
+							// 		if: {
+							// 			$or: [
+							// 				{$in: [parseInt(req.query.bin_number), "$actions.force3Ds.bins"]},
+							// 				{$in: [req.query.country, "$actions.force3Ds.countries"]},
+							// 				{$eq: [req.query.has_3ds === "true", true]}
+							// 			]
+							// 		},
+							// 		then: true,
+							// 		else: false
+							// 	}
+							// }]
+						}
 					}
 				},
 				{$limit: 1}
 			)
 			.toArray((err, data) => {
 				res.send({
-					"data": data[0]
+					"data": data ? data[0] : {}
 				})
 			})
 	});
 	app.listen(3000)
-})
+});

@@ -85,6 +85,7 @@ describe('v1', () => {
       	.query({"country": "IT", "currency": "EUR", "brands": "12039"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.brand.should.be.equal(12039)
       		res.body.data.gateways.currency.should.be.equal("EUR")
       		res.body.data.gateways.enabled.should.be.true
@@ -100,6 +101,7 @@ describe('v1', () => {
       	.query({"country": "FR", "currency": "EUR", "brands": "12039", "bin_number": "475787"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.brand.should.be.equal(12039)
       		res.body.data.gateways.currency.should.be.equal("EUR")
       		res.body.data.gateways.enabled.should.be.true
@@ -114,6 +116,7 @@ describe('v1', () => {
       	.query({"country": "FR", "currency": "EUR", "brands": "12039", "has_3ds": true})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.brand.should.be.equal(12039)
       		res.body.data.gateways.currency.should.be.equal("EUR")
       		res.body.data.gateways.enabled.should.be.true
@@ -131,6 +134,7 @@ describe('v1', () => {
       	.query({"country": "FR", "currency": "EUR", "categories": "9"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.mid.should.be.a("number")
       		res.body.data.brand.should.be.a("number").and.be.equal(12039)
       		res.body.data.mcc.should.be.a("number")
@@ -149,6 +153,7 @@ describe('v1', () => {
       	.query({"country": "DK", "currency": "DKK", "categories": "9"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.mid.should.be.a("number")
       		res.body.data.brand.should.be.a("number").and.be.equal(876)
       		res.body.data.mcc.should.be.a("number")
@@ -167,6 +172,7 @@ describe('v1', () => {
       	.query({"country": "US", "currency": "USD", "categories": "9"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.mid.should.be.a("number")
       		res.body.data.brand.should.be.a("number").and.be.equal(12039)
       		res.body.data.mcc.should.be.a("number")
@@ -185,6 +191,7 @@ describe('v1', () => {
       	.query({"country": "US", "currency": "USD", "categories": "9", "has_3ds": true})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.mid.should.be.a("number")
       		res.body.data.brand.should.be.a("number").and.be.equal(12039)
       		res.body.data.mcc.should.be.a("number")
@@ -203,6 +210,7 @@ describe('v1', () => {
       	.query({"country": "DE", "currency": "DKK", "categories": "9", "bin_number": "987673"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.mid.should.be.a("number")
       		res.body.data.brand.should.be.a("number").and.be.equal(876)
       		res.body.data.mcc.should.be.a("number")
@@ -221,6 +229,7 @@ describe('v1', () => {
       	.query({"country": "DK", "currency": "DKK", "brands": "12039,876"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.mid.should.be.a("number")
       		res.body.data.brand.should.be.a("number").and.be.equal(876)
       		res.body.data.mcc.should.be.a("number")
@@ -239,6 +248,7 @@ describe('v1', () => {
       	.query({"country": "CA", "currency": "CAD", "brands": "12039,876"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.mid.should.be.a("number")
       		res.body.data.brand.should.be.a("number").and.be.equal(12039)
       		res.body.data.mcc.should.be.a("number")
@@ -257,6 +267,7 @@ describe('v1', () => {
       	.query({"country": "DK", "currency": "DKK", "brands": "876,863"})
       	.end((err, res) => {
       		res.should.have.status(200)
+			should.exist(res.body)
       		res.body.data.mid.should.be.a("number")
       		res.body.data.brand.should.be.a("number").and.be.equal(863)
       		res.body.data.mcc.should.be.a("number")

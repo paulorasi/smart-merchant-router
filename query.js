@@ -12,7 +12,7 @@ db.mids.insert([
 		"categories": [9, 2, 6],
 		"actions": {
 			"blocked": {
-				"bins": [123456, 987673, 475787, 938475],
+				"bins": [123456, 475787, 938475],
 				"countries": ["DE", "FI", "FL"]
 			},
 			"force3Ds": {

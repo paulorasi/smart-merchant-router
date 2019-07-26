@@ -24,7 +24,7 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 							$nin: [req.query.country] // [] is acceptable
 						},
 						"actions.blocked.bins": {
-							$nin: [req.query.bin_number] // [] is acceptable
+							$nin: [parseInt(req.query.bin_number)] // [] is acceptable
 						},
 						$or: [
 							{
@@ -53,7 +53,7 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 									$or: [
 										{
 											$in: [
-												req.query.bin_number,
+												parseInt(req.query.bin_number),
 												"$actions.force3Ds.bins"
 											]
 										},
@@ -65,7 +65,7 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 										},
 										{
 											$eq: [
-												req.query.has_3ds, // has_3ds=true input parameter value
+												req.query.has_3ds === "true",
 												true
 											]
 										}

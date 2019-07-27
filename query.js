@@ -1,5 +1,5 @@
 // Delete all records in mids collection
-db.mids.remove({})
+db.mids.remove({});
 
 // Load fixtures
 db.mids.insert([
@@ -27,6 +27,13 @@ db.mids.insert([
 				"has3Ds": false,
 				"enabled": true,
 				"domain": "mybrand.com"
+			},
+			{
+				"currency": "USD",
+				"leads": 32,
+				"has3Ds": true,
+				"enabled": true,
+				"domain": "mybrand2.com"
 			},
 			{
 				"currency": "EUR",
@@ -106,7 +113,7 @@ db.mids.insert([
 			},
 			{
 				"currency": "DKK",
-				"leads": 8,
+				"leads": 107,
 				"enabled": true,
 				"has3Ds": true,
 				"domain": "musixco32.com"
@@ -139,6 +146,61 @@ db.mids.insert([
 				"domain": "mybrand.com"
 			},
 			{
+				"currency": "DKK",
+				"leads": 55,
+				"enabled": true,
+				"has3Ds": true,
+				"domain": "mybrand2.com"
+			},
+			{
+				"currency": "EUR",
+				"leads": 77,
+				"enabled": true,
+				"has3Ds": true,
+				"domain": "musixco1.com"
+			},
+			{
+				"currency": "EUR",
+				"leads": 42,
+				"enabled": true,
+				"has3Ds": false,
+				"domain": "musixco2.com"
+			}
+		]
+	},
+	{
+		"mid": 145,
+		"brand": 645,
+		"mcc": 87,
+		"categories": [6],
+		"leads": 87,
+		"cap": 120,
+		"actions": {
+			"blocked": {
+				"bins": [837492],
+				"countries": ["US"]
+			},
+			"force3Ds": {
+				"bins": [987673],
+				"countries": []
+			}
+		},
+		"gateways": [
+			{
+				"currency": "DKK",
+				"leads": 53,
+				"enabled": true,
+				"has3Ds": true,
+				"domain": "mybrand8.com"
+			},
+			{
+				"currency": "JPY",
+				"leads": 55,
+				"enabled": true,
+				"has3Ds": true,
+				"domain": "mybrand2.com"
+			},
+			{
 				"currency": "EUR",
 				"leads": 77,
 				"enabled": true,
@@ -154,7 +216,7 @@ db.mids.insert([
 			}
 		]
 	}
-])
+]);
 
 // This aggregation happens on query time, so it automatically filters out the MID records
 // that do not match the requirements below.
@@ -278,4 +340,4 @@ db.mids.aggregate([
 	{
 		$limit: 1
 	}
-]).pretty()
+]).pretty();

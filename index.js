@@ -13,6 +13,9 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 			categories = req.query.categories.split(",").map(Number)
 		}
 
+		console.log(req.query.country);
+		console.log(req.query.currency);
+
 		mongo.db("lm").collection("mids")
 			.aggregate(
 				{$project: {mid: true, actions: true, categories: true, brand: true, mcc: true, gateways: true, cap: true}},
@@ -51,26 +54,21 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 						"gateways.currency": {$eq: req.query.currency},
 						"gateways.enabled": {$eq: true},
 						$expr: {
-							$lt: ["$gateways.leads", "$cap"],
-							// $eq: ["$gateways.has3Ds", {
-							// 	$cond: {
-							// 		if: {
-							// 			$or: [
-							// 				{$in: [parseInt(req.query.bin_number), "$actions.force3Ds.bins"]},
-							// 				{$in: [req.query.country, "$actions.force3Ds.countries"]},
-							// 				{$eq: [req.query.has_3ds === "true", true]}
-							// 			]
-							// 		},
-							// 		then: true,
-							// 		else: false
-							// 	}
-							// }]
+							$lt: ["$gateways.leads", "$cap"]
+						}
+					}
+				},
+				{
+					$match: {
+						$expr: {
+							$eq: ["$gateways.has3Ds", "$force3Ds"]
 						}
 					}
 				},
 				{$limit: 1}
 			)
 			.toArray((err, data) => {
+				console.log(data);
 				res.send({
 					"data": data ? data[0] : {}
 				})

@@ -275,21 +275,21 @@ describe('v1', () => {
       	})
     });
 
-    it('/?country=DK&currency=DKK&brands=645,863 - Should return a gateway for Mid 145 with 3Ds for brand 645, even though both brands have mids with gateway DKK with 3Ds enabled, brand 645 has less lead count', (done) => {
+    it('/?country=DK&currency=DKK&brands=645,8749 - Should return a gateway for Mid 863 with 3Ds for brand 8749, even though both brands have mids with gateway DKK with 3Ds enabled, brand 8749 has less lead count', (done) => {
       chai.request("http://localhost:3000")
       	.get("/api/v1/mids/advisor")
-      	.query({"country": "DK", "currency": "DKK", "brands": "645,863"})
+      	.query({"country": "DK", "currency": "DKK", "brands": "645,8749"})
       	.end((err, res) => {
       		res.should.have.status(200);
 			should.exist(res.body);
-      		res.body.data.mid.should.be.a("number").and.be.equal(145);
-      		res.body.data.brand.should.be.a("number").and.be.equal(645);
+      		res.body.data.mid.should.be.a("number").and.be.equal(863);
+      		res.body.data.brand.should.be.a("number").and.be.equal(8749);
       		res.body.data.mcc.should.be.a("number");
       		res.body.data.gateways.currency.should.be.equal("DKK");
       		res.body.data.gateways.has3Ds.should.be.true;
-      		res.body.data.gateways.leads.should.be.below(res.body.data.cap).and.be.equal(10);
+      		res.body.data.gateways.leads.should.be.below(res.body.data.cap).and.be.equal(3);
       		res.body.data.gateways.enabled.should.be.true;
-      		res.body.data.gateways.domain.should.be.equal("mybrand.com");
+      		res.body.data.gateways.domain.should.be.equal("musixco31.com");
       		done()
       	})
     })

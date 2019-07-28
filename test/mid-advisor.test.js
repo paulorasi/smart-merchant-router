@@ -471,5 +471,35 @@ describe('v1', () => {
 					done();
 				});
 		});
+
+		it('/?country=CA&currency=CAD&categories=1,3,4,5&used_mids=8635,836,1298,145 - Should return an empty result, because all the mids were used', (done) => {
+			chai.request("http://localhost:3000")
+				.get("/api/v1/mids/advisor")
+				.query({"country": "CA", "currency": "CAD", "categories": "1,3,4,5", "used_mids": "8635,836,1298,145"})
+				.end((err, res) => {
+					res.should.have.status(200);
+				  	res.body.should.be.empty;
+					done();
+				});
+		});
+
+		it('/?country=CA&currency=CAD&categories=1,3,4,5&used_mids=836,1298,145 - Should return one gateway CAD from Mid 8635 with 3Ds disabled', (done) => {
+			chai.request("http://localhost:3000")
+				.get("/api/v1/mids/advisor")
+				.query({"country": "CA", "currency": "CAD", "categories": "1,3,4,5", "used_mids": "836,1298,145"})
+				.end((err, res) => {
+					res.should.have.status(200);
+					should.exist(res.body);
+					res.body.data.mid.should.be.a("number").and.be.equal(8635);
+					res.body.data.brand.should.be.a("number").and.be.equal(12039);
+					res.body.data.mcc.should.be.a("number");
+					res.body.data.gateways.currency.should.be.equal("CAD");
+					res.body.data.gateways.has3Ds.should.be.false;
+					res.body.data.gateways.leads.should.be.below(res.body.data.cap).and.be.equal(35);
+					res.body.data.gateways.enabled.should.be.true;
+					res.body.data.gateways.domain.should.be.equal("musixco5.com");
+					done();
+				});
+		});
 	});
 });

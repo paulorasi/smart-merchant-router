@@ -13,6 +13,11 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 			categories = req.query.categories.split(",").map(Number)
 		}
 
+		let usedMids = [];
+		if (req.query.used_mids) {
+			usedMids = req.query.used_mids.split(",").map(Number)
+		}
+
 		console.log("Request:");
 		console.log(req.query);
 
@@ -21,6 +26,7 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 				[
 					{
 						$match: {
+							"mid": {$nin: usedMids},
 							"actions.blocked.countries": {$nin: [req.query.country]},
 							"actions.blocked.bins": {$nin: [parseInt(req.query.bin_number)]},
 							$or: [

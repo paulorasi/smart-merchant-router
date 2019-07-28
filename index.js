@@ -13,10 +13,8 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 			categories = req.query.categories.split(",").map(Number)
 		}
 
-		console.log(brands);
-		console.log(categories);
-		console.log(req.query.country);
-		console.log(req.query.currency);
+		console.log("Request:");
+		console.log(req.query);
 
 		mongo.db("lm").collection("mids")
 			.aggregate(
@@ -72,7 +70,9 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 				],
 				(err, data) => {
 					data.toArray().then((data) => {
+						console.log("Response:");
 						console.log(data);
+						console.log("---------------------------------------------------------");
 						res.send({
 							data: data[0]
 						})

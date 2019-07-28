@@ -19,7 +19,6 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 		mongo.db("lm").collection("mids")
 			.aggregate(
 				[
-					{$project: {mid: true, actions: true, categories: true, brand: true, mcc: true, gateways: true, cap: true}},
 					{
 						$match: {
 							"actions.blocked.countries": {$nin: [req.query.country]},
@@ -66,13 +65,14 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 							}
 						}
 					},
-					{$limit: 1}
+					{$limit: 1},
+					{$project: {mid: true, brand: true, mcc: true, gateways: true, cap: true}}
 				],
 				(err, data) => {
 					data.toArray().then((data) => {
 						console.log("Response:");
 						console.log(data);
-						console.log("---------------------------------------------------------");
+						console.log("------------------------------------------------------------------");
 						res.send({
 							data: data[0]
 						})
@@ -80,5 +80,5 @@ MongoClient.connect("mongodb://mongo/lm", (err, mongo) => {
 				}
 			)
 	});
-	app.listen(3000)
+	app.listen(3000);
 });

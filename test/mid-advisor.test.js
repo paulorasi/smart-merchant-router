@@ -13,7 +13,7 @@ describe('v1', () => {
 				.query({"country": "FR", "currency": "EUR", "brands": "12039"})
 				.end((err, res) => {
 					res.should.have.status(200);
-					res.body.data.mid.should.be.a("number");
+					res.body.data.mid.should.be.a("number").and.be.equal(8635);
 					res.body.data.brand.should.be.a("number").and.be.equal(12039);
 					res.body.data.mcc.should.be.a("number");
 					res.body.data.gateways.currency.should.be.equal("EUR");
@@ -92,6 +92,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
+					res.body.data.mid.should.be.a("number").and.be.equal(8635);
 					res.body.data.brand.should.be.equal(12039);
 					res.body.data.gateways.currency.should.be.equal("EUR");
 					res.body.data.gateways.enabled.should.be.true;
@@ -109,6 +110,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
+					res.body.data.mid.should.be.a("number").and.be.equal(8635);
 					res.body.data.brand.should.be.equal(12039);
 					res.body.data.gateways.currency.should.be.equal("EUR");
 					res.body.data.gateways.enabled.should.be.true;
@@ -125,6 +127,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
+					res.body.data.mid.should.be.a("number").and.be.equal(8635);
 					res.body.data.brand.should.be.equal(12039);
 					res.body.data.gateways.currency.should.be.equal("EUR");
 					res.body.data.gateways.enabled.should.be.true;
@@ -142,7 +145,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
-					res.body.data.mid.should.be.a("number");
+					res.body.data.mid.should.be.a("number").and.be.equal(1298);
 					res.body.data.brand.should.be.a("number").and.be.equal(876);
 					res.body.data.mcc.should.be.a("number");
 					res.body.data.gateways.currency.should.be.equal("EUR");
@@ -161,7 +164,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
-					res.body.data.mid.should.be.a("number");
+					res.body.data.mid.should.be.a("number").and.be.equal(1298);
 					res.body.data.brand.should.be.a("number").and.be.equal(876);
 					res.body.data.mcc.should.be.a("number");
 					res.body.data.gateways.currency.should.be.equal("DKK");
@@ -180,7 +183,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
-					res.body.data.mid.should.be.a("number");
+					res.body.data.mid.should.be.a("number").and.be.equal(8635);
 					res.body.data.brand.should.be.a("number").and.be.equal(12039);
 					res.body.data.mcc.should.be.a("number");
 					res.body.data.gateways.currency.should.be.equal("USD");
@@ -199,7 +202,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
-					res.body.data.mid.should.be.a("number");
+					res.body.data.mid.should.be.a("number").and.be.equal(8635);
 					res.body.data.brand.should.be.a("number").and.be.equal(12039);
 					res.body.data.mcc.should.be.a("number");
 					res.body.data.gateways.currency.should.be.equal("USD");
@@ -218,7 +221,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
-					res.body.data.mid.should.be.a("number");
+					res.body.data.mid.should.be.a("number").and.be.equal(1298);
 					res.body.data.brand.should.be.a("number").and.be.equal(876);
 					res.body.data.mcc.should.be.a("number");
 					res.body.data.gateways.currency.should.be.equal("DKK");
@@ -237,7 +240,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
-					res.body.data.mid.should.be.a("number");
+					res.body.data.mid.should.be.a("number").and.be.equal(1298);
 					res.body.data.brand.should.be.a("number").and.be.equal(876);
 					res.body.data.mcc.should.be.a("number");
 					res.body.data.gateways.currency.should.be.equal("DKK");
@@ -256,7 +259,7 @@ describe('v1', () => {
 				.end((err, res) => {
 					res.should.have.status(200);
 					should.exist(res.body);
-					res.body.data.mid.should.be.a("number");
+					res.body.data.mid.should.be.a("number").and.be.equal(8635);
 					res.body.data.brand.should.be.a("number").and.be.equal(12039);
 					res.body.data.mcc.should.be.a("number");
 					res.body.data.gateways.currency.should.be.equal("CAD");

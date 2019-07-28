@@ -9,7 +9,7 @@ db.mids.insert([
 		"mcc": 2938,
 		"leads": 100,
 		"cap": 120,
-		"categories": [9, 2, 6],
+		"categories": [9, 2, 6, 1],
 		"actions": {
 			"blocked": {
 				"bins": [123456, 938475],
@@ -71,7 +71,7 @@ db.mids.insert([
 		"mcc": 89,
 		"leads": 100,
 		"cap": 120,
-		"categories": [2, 6],
+		"categories": [2, 6, 3],
 		"actions": {
 			"blocked": {
 				"bins": [764832],
@@ -124,7 +124,7 @@ db.mids.insert([
 		"mid": 1298,
 		"brand": 876,
 		"mcc": 192,
-		"categories": [9, 2, 6],
+		"categories": [9, 2, 6, 4],
 		"leads": 87,
 		"cap": 120,
 		"actions": {
@@ -172,7 +172,7 @@ db.mids.insert([
 		"mid": 145,
 		"brand": 645,
 		"mcc": 87,
-		"categories": [6],
+		"categories": [6, 5],
 		"leads": 87,
 		"cap": 120,
 		"actions": {

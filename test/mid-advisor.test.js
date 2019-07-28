@@ -1,12 +1,11 @@
 const chai = require("chai");
 const chaiHttp = require("chai-http");
-const server = require("../index");
 
 let should = chai.should();
 chai.use(chaiHttp);
 
 describe('v1', () => {
-  	describe('/GET api/v1/mids/advisor', () => {
+  	describe('GET /api/v1/mids/advisor', () => {
 		it('/?country=FR&currency=EUR&brands=12039 - Should return any mid available in FR with currency EUR that belongs to brand 12039 without 3Ds', (done) => {
 			chai.request("http://localhost:3000")
 				.get("/api/v1/mids/advisor")
